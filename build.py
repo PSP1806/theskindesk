@@ -1,10 +1,11 @@
 """Builds The Skin Desk site into dist/ (GitHub Actions runs: python3 build.py).
-Guides and news live in content.py; the home page layout in index.tpl.html."""
-import sys, pathlib, shutil, html
+Guides and news live in content.py; blog posts in blog.py; the home page layout in index.tpl.html."""
+import sys, pathlib, shutil, html, re, datetime
 src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent
 out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else src / 'dist'
 sys.path.insert(0, str(src))
 from content import CHECKED, G, N, S
+from blog import B, BS
 
 LABEL = {'news': 'Skin news', 'review': 'Read the label', 'ingredient': 'Skin basics', 'myth': 'Skin myth'}
 SITE = 'https://theskindesk.com/'
@@ -13,6 +14,16 @@ EXT = ' target="_blank" rel="noopener"'
 def card(i, g, base):
     return (f'<a class="guide g-{g[3]}" href="{base}{g[0]}.html"><span class="label">Desk guide {i+1:02d} · {LABEL[g[3]]}</span>'
             f'<h3>{g[1]}</h3><p>{g[2]}</p><span class="more">Read the guide →</span></a>')
+
+def day(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f'{d.day} {d:%B %Y}'
+
+def posts(items, base):
+    return ''.join(
+        f'<article><time datetime="{p["date"]}">{day(p["date"])}</time><div><h3><a href="{base}{p["slug"]}.html">{p["title"]}</a></h3>'
+        f'<p>{p["desc"]}</p><a class="more" href="{base}{p["slug"]}.html" aria-label="Read the blog: {p["title"]}">Read the blog →</a></div></article>\n'
+        for p in items)
 
 news = ''.join(
     f'<article><time datetime="{d}">{t}</time><div><h3>{h}</h3><p>{b}</p>'
@@ -27,6 +38,16 @@ BLOCK = f'''<section class="guides-band" id="guides">
     <div class="guides">
 {chr(10).join(card(i, g, 'guides/') for i, g in enumerate(G))}
     </div>
+  </div>
+</section>
+
+<section class="blog-band" id="blog">
+  <div class="wrap">
+    <p class="label">Blog</p>
+    <h2>Questions people ask at home.</h2>
+    <div class="news">
+{posts(B[:3], 'blog/')}    </div>
+    <p class="all"><a class="link" href="blog/index.html">All blogs</a></p>
   </div>
 </section>
 
@@ -98,7 +119,7 @@ def masthead(home, root):
     <a class="brand" href="{home}" aria-label="The Skin Desk, home"><img src="{root}img/logo.png" alt="The Skin Desk" width="66" height="70"></a>
     <span class="rule" aria-hidden="true"></span>
     <ul class="cats" aria-label="What we cover"><li>Science</li><li>News</li><li>Ingredients</li><li>Trends</li></ul>
-    <nav class="nav" aria-label="Main"><a href="{home}#guides">Guides</a><a href="{home}#news">News</a><a href="{home}#series">The series</a><a href="{home}#desk">About</a></nav>
+    <nav class="nav" aria-label="Main"><a href="{home}#guides">Guides</a><a href="{root}blog/index.html">Blog</a><a href="{home}#news">News</a><a href="{home}#series">The series</a><a href="{home}#desk">About</a></nav>
   </div>
 </header>
 '''
@@ -140,6 +161,45 @@ def article(i):
 </main>
 '''
 
+def blog_post(p):
+    mins = max(1, round(len(re.sub('<[^>]+>', ' ', p['body']).split()) / 200))
+    srcs = ''.join(f'<li><a href="{BS[k][1]}"{EXT}>{BS[k][0]}</a></li>' for k in p['src'])
+    others = [q for q in B if q is not p][:3]
+    more = (f'<section class="blog-band"><div class="wrap"><p class="label">More from the blog</p><div class="news">\n{posts(others, "")}</div></div></section>\n'
+            if others else '')
+    return f'''<main id="main" class="page">
+<section class="page-head g-{p['series']}">
+  <div class="wrap narrow">
+    <a class="back" href="index.html">← All blogs</a>
+    <p class="label">Blog · {LABEL[p['series']]}</p>
+    <h1>{p['title']}</h1>
+    <p class="lede">{p['desc']}</p>
+    <p class="by">The Skin Desk · <time datetime="{p['date']}">{day(p['date'])}</time> · {mins} min read · Not reviewed by a doctor</p>
+  </div>
+</section>
+<article class="wrap narrow text">
+<div class="short"><p class="label">The short answer</p><p>{p['short']}</p></div>
+{p['body'].replace('<h2>', chr(10)+'<h2>')}
+<h2>Sources</h2><ul class="srcs">{srcs}</ul>
+<p class="note">Sources checked {p['checked']}. General information only. No doctor has reviewed this blog, and it cannot tell you what you have. Please see a doctor about your own skin.</p>
+</article>
+{more}</main>
+'''
+
+BLOG_DESC = 'One everyday skin question at a time, answered in plain words with the sources named.'
+BLOG_INDEX = f'''<main id="main" class="page">
+<section class="page-head g-ingredient">
+  <div class="wrap">
+    <p class="label">Blog</p>
+    <h1>Questions people ask at home.</h1>
+    <p class="lede">{BLOG_DESC}</p>
+  </div>
+</section>
+<section class="news-band blog-list"><div class="wrap"><div class="news">
+{posts(B, '')}</div></div></section>
+</main>
+'''
+
 shutil.rmtree(out, ignore_errors=True)
 out.mkdir(parents=True)
 shutil.copy(src / 'style.css', out)
@@ -150,6 +210,12 @@ tpl = (src / 'index.tpl.html').read_text()
 for i, g in enumerate(G):
     (out / 'guides' / f'{g[0]}.html').write_text(
         head(f'{g[1]} | The Skin Desk', g[2], '../', share(g[1], g[2], f'guides/{g[0]}.html')) + masthead('../index.html', '../') + article(i) + FOOT)
+(out / 'blog').mkdir(exist_ok=True)
+(out / 'blog' / 'index.html').write_text(
+    head('Blog | The Skin Desk', BLOG_DESC, '../', share('Blog', BLOG_DESC, 'blog/')) + masthead('../index.html', '../') + BLOG_INDEX + FOOT)
+for p in B:
+    (out / 'blog' / f'{p["slug"]}.html').write_text(
+        head(f'{p["title"]} | The Skin Desk', p['desc'], '../', share(p['title'], p['desc'], f'blog/{p["slug"]}.html')) + masthead('../index.html', '../') + blog_post(p) + FOOT)
 # Any missing address shows this page, so its links start from the site root.
 (out / '404.html').write_text(
     head('Page not found | The Skin Desk', 'This page is not here.', '/', '<meta name="robots" content="noindex">')
@@ -164,8 +230,8 @@ for i, g in enumerate(G):
 </section>
 </main>
 ''' + FOOT)
-urls = [SITE] + [f'{SITE}guides/{g[0]}.html' for g in G]
+urls = [SITE] + [f'{SITE}guides/{g[0]}.html' for g in G] + [SITE + 'blog/'] + [f'{SITE}blog/{p["slug"]}.html' for p in B]
 (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-print('built', len(G), 'guides')
+print('built', len(G), 'guides and', len(B), 'blogs')
