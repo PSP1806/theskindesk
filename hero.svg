@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 520" role="img" aria-label="A desk with a ring magnifier lamp over an open book, beside skincare bottles">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#c4ebe2"/><stop offset="1" stop-color="#6db8ae"/></linearGradient>
+    <linearGradient id="amber" x1="0" x2="1"><stop stop-color="#d9743f"/><stop offset="1" stop-color="#9c3d22"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3e2" stop-opacity=".85"/><stop offset="1" stop-color="#fff3e2" stop-opacity="0"/></linearGradient>
+  </defs>
+  <circle cx="400" cy="210" r="205" fill="#f8cbb1"/>
+  <path d="M196 196L90 440H470L404 196Z" fill="url(#beam)"/>
+  <!-- cast shadows -->
+  <g fill="#5f1a2a" opacity=".35">
+    <ellipse cx="640" cy="446" rx="78" ry="11"/><ellipse cx="475" cy="452" rx="62" ry="10"/><ellipse cx="560" cy="476" rx="62" ry="9"/><ellipse cx="250" cy="486" rx="200" ry="12"/><ellipse cx="418" cy="494" rx="50" ry="8"/>
+  </g>
+  <!-- lamp -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M632 436L668 238L520 96L392 150" stroke="#471220" stroke-width="15"/>
+    <path d="M628 430L663 240L519 102L396 154" stroke="#7d2c3e" stroke-width="4"/>
+  </g>
+  <path d="M572 440c0-18 28-26 62-26s62 8 62 26z" fill="#471220"/><path d="M584 432c8-8 28-12 50-12" stroke="#7d2c3e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="668" cy="238" r="14" fill="#471220"/><circle cx="520" cy="97" r="14" fill="#471220"/><circle cx="665" cy="235" r="5" fill="#f3b697"/><circle cx="517" cy="94" r="5" fill="#f3b697"/>
+  <g transform="rotate(-8 300 180)">
+    <ellipse cx="300" cy="188" rx="118" ry="66" fill="#471220"/><ellipse cx="300" cy="180" rx="118" ry="66" fill="#fff"/>
+    <ellipse cx="300" cy="180" rx="84" ry="43" fill="url(#glass)"/><path d="M236 172c10-16 34-25 58-25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- pump bottle -->
+  <path d="M470 292v-26h-34q-6 0-6-8t6-8h52v42z" fill="#471220"/><rect x="456" y="290" width="46" height="18" rx="4" fill="#5f1a2a"/>
+  <path d="M430 334q0-26 26-26h46q26 0 26 26v104q0 14-14 14h-70q-14 0-14-14z" fill="#fff"/><path d="M506 308q22 3 22 26v104q0 14-14 14h-22q14-4 14-20z" fill="#f0d5c8"/>
+  <rect x="442" y="358" width="62" height="58" fill="#f3b697"/><path d="M452 374h42M452 387h42M452 400h26" stroke="#471220" stroke-width="4"/>
+  <!-- dropper -->
+  <path d="M552 336q0-22 10-22t10 22v14h-20z" fill="#471220"/><rect x="546" y="348" width="32" height="16" rx="3" fill="#7d2c3e"/>
+  <path d="M530 392q0-28 22-28h20q22 0 22 28v72q0 12-12 12h-40q-12 0-12-12z" fill="url(#amber)"/><path d="M540 394v66" stroke="#f2a878" stroke-width="5" stroke-linecap="round"/><rect x="552" y="404" width="42" height="44" fill="#fbe5d8"/>
+  <!-- book -->
+  <path d="M62 484L104 412H400L442 484Z" fill="#471220"/>
+  <path d="M74 476L112 408Q190 394 252 412V482Q170 462 74 476Z" fill="#fff"/><path d="M430 476L392 408Q314 394 252 412V482Q334 462 430 476Z" fill="#f7e4da"/>
+  <path d="M126 424q62-9 110 3M116 440q66-9 120 3M106 457q72-9 130 4" stroke="#d99a7e" stroke-width="3" fill="none"/><path d="M270 427q60-12 108-3M270 443q64-12 116-3M270 461q50-10 80-8" stroke="#c98468" stroke-width="3" fill="none"/>
+  <path d="M300 466L392 392" stroke="#6db8ae" stroke-width="9" stroke-linecap="round"/><path d="M300 466l-10 9 13-4z" fill="#471220"/>
+</svg>
