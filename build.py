@@ -7,6 +7,7 @@ sys.path.insert(0, str(src))
 from content import CHECKED, G, N, S
 
 LABEL = {'news': 'Skin news', 'review': 'Read the label', 'ingredient': 'Skin basics', 'myth': 'Skin myth'}
+SITE = 'https://theskindesk.com/'
 EXT = ' target="_blank" rel="noopener"'
 
 def card(i, g, base):
@@ -29,6 +30,15 @@ BLOCK = f'''<section class="guides-band" id="guides">
   </div>
 </section>
 
+<section class="news-band" id="news">
+  <div class="wrap">
+    <p class="label">Skin news</p>
+    <h2>The desk brief.</h2>
+    <div class="news">
+{news}    </div>
+  </div>
+</section>
+
 <section class="pack">
   <div class="wrap pack-grid">
     <div>
@@ -46,18 +56,23 @@ BLOCK = f'''<section class="guides-band" id="guides">
     </ul>
   </div>
 </section>
-
-<section class="news-band" id="news">
-  <div class="wrap">
-    <p class="label">Skin news</p>
-    <h2>The desk brief.</h2>
-    <div class="news">
-{news}    </div>
-  </div>
-</section>
 '''
 
-def head(title, desc, root):
+def share(title, desc, path):
+    t, d, u = html.escape(title), html.escape(desc), SITE + path
+    return f'''<link rel="canonical" href="{u}">
+<meta property="og:site_name" content="The Skin Desk">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{u}">
+<meta property="og:image" content="{SITE}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Skin Desk">
+<meta name="twitter:card" content="summary_large_image">'''
+
+def head(title, desc, root, meta):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,6 +80,7 @@ def head(title, desc, root):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
+{meta}
 <meta name="theme-color" content="#F2EDE1">
 <link rel="icon" href="{root}img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +89,7 @@ def head(title, desc, root):
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 '''
 
 def masthead(home, root):
@@ -90,9 +107,10 @@ FOOT = '''<footer class="foot">
   <div class="wrap foot-grid">
     <p class="sig"><b>THE SKIN DESK</b><span>/your daily dose of skin intelligence.</span></p>
     <p class="fine">General information only, not medical advice. For severe swelling, trouble breathing or a fast-spreading rash with fever, go to the nearest hospital or call 112.</p>
-    <p class="fine">© 2026 The Skin Desk</p>
+    <p class="fine">© 2026 The Skin Desk · <a href="https://www.instagram.com/the_skin_desk/" target="_blank" rel="noopener">Instagram</a></p>
   </div>
 </footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4cf140cab724f7a858f41993636d4ea"}'></script>
 </body>
 </html>
 '''
@@ -131,5 +149,23 @@ tpl = (src / 'index.tpl.html').read_text()
 (out / 'index.html').write_text(tpl.replace('<!--GUIDES-NEWS-->', BLOCK))
 for i, g in enumerate(G):
     (out / 'guides' / f'{g[0]}.html').write_text(
-        head(f'{g[1]} | The Skin Desk', g[2], '../') + masthead('../index.html', '../') + article(i) + FOOT)
+        head(f'{g[1]} | The Skin Desk', g[2], '../', share(g[1], g[2], f'guides/{g[0]}.html')) + masthead('../index.html', '../') + article(i) + FOOT)
+# Any missing address shows this page, so its links start from the site root.
+(out / '404.html').write_text(
+    head('Page not found | The Skin Desk', 'This page is not here.', '/', '<meta name="robots" content="noindex">')
+    + masthead('/', '/') + '''<main id="main" class="page">
+<section class="page-head g-ingredient">
+  <div class="wrap narrow">
+    <p class="label">Page not found</p>
+    <h1>This page is not here.</h1>
+    <p class="lede">The address may be wrong, or the page may have moved.</p>
+    <div class="cta"><a class="btn" href="/#guides">Read the guides</a><a class="link" href="/">Home page</a></div>
+  </div>
+</section>
+</main>
+''' + FOOT)
+urls = [SITE] + [f'{SITE}guides/{g[0]}.html' for g in G]
+(out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+(out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 print('built', len(G), 'guides')
