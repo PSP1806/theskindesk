@@ -1,0 +1,254 @@
+{
+  "trials": [
+    {
+      "name": "Dark patches",
+      "measure": "Fall in melasma score",
+      "a": {
+        "name": "Niacinamide 10% mix",
+        "pct": 32
+      },
+      "b": {
+        "name": "Hydroquinone 4%",
+        "pct": 43
+      },
+      "who": "49 women, 60 days",
+      "note": "The gap was not statistically significant, so this small trial cannot say which is better. Both groups also used a tinted sunscreen. Hydroquinone needs medical supervision.",
+      "slug": "brightening-serums"
+    },
+    {
+      "name": "Dandruff",
+      "measure": "Fall in severity",
+      "a": {
+        "name": "Ketoconazole 2%",
+        "pct": 73
+      },
+      "b": {
+        "name": "Zinc pyrithione 1%",
+        "pct": 67
+      },
+      "who": "331 people, 4 weeks",
+      "note": "Both worked. The gap was real, but small, and fewer people relapsed after ketoconazole.",
+      "slug": "dandruff"
+    },
+    {
+      "name": "Rosacea",
+      "measure": "Fall in spots",
+      "a": {
+        "name": "Azelaic acid 15% gel",
+        "pct": 67
+      },
+      "b": {
+        "name": "Dummy gel",
+        "pct": 46
+      },
+      "who": "12 weeks",
+      "note": "The dummy gel helped too. The difference between the two is the part to credit to azelaic acid.",
+      "slug": "azelaic-acid"
+    },
+    {
+      "name": "Niacinamide alone",
+      "measure": "People who improved well",
+      "a": {
+        "name": "Niacinamide 4%",
+        "pct": 44
+      },
+      "b": {
+        "name": "Hydroquinone 4%",
+        "pct": 55
+      },
+      "who": "An earlier melasma trial",
+      "note": "Hydroquinone did somewhat better. Niacinamide caused fewer side effects.",
+      "slug": "brightening-serums"
+    }
+  ],
+  "ingredients": [
+    {
+      "key": "niacinamide",
+      "name": "Niacinamide",
+      "goals": [
+        "Oil",
+        "Dark marks"
+      ],
+      "dose": "2% to 5%",
+      "helps": "Oil, and uneven pigment in small trials.",
+      "care": "Step down if a strong serum stings or flushes your skin.",
+      "slug": "niacinamide-strength"
+    },
+    {
+      "key": "vitaminc",
+      "name": "Vitamin C",
+      "goals": [
+        "Dark marks",
+        "Ageing"
+      ],
+      "dose": "Above 8%, up to 20%",
+      "helps": "A reasonable extra. Evidence on wrinkles is thin.",
+      "care": "Acidic serums can sting sensitive or broken skin. The strengths are for L-ascorbic acid only.",
+      "slug": "vitamin-c-forms"
+    },
+    {
+      "key": "retinoid",
+      "name": "Retinoids",
+      "goals": [
+        "Ageing",
+        "Dark marks"
+      ],
+      "dose": "Start two nights a week",
+      "helps": "Tretinoin has the best evidence for sun-damaged skin. Retinol is gentler, with thinner evidence.",
+      "care": "Avoid in pregnancy unless your doctor says otherwise. Irritation can leave dark marks.",
+      "slug": "retinol-retinaldehyde-tretinoin"
+    },
+    {
+      "key": "azelaic",
+      "name": "Azelaic acid",
+      "goals": [
+        "Acne",
+        "Dark marks",
+        "Redness"
+      ],
+      "dose": "15% to 20%",
+      "helps": "Acne, rosacea and some dark marks, over 12 to 24 weeks.",
+      "care": "Tingling is common at first. Higher strengths are medicines.",
+      "slug": "azelaic-acid"
+    },
+    {
+      "key": "acids",
+      "name": "AHA, BHA and PHA",
+      "goals": [
+        "Acne",
+        "Texture"
+      ],
+      "dose": "One mild acid, up to 2 or 3 nights a week",
+      "helps": "Loosens dead surface cells. Salicylic acid suits oily skin.",
+      "care": "Too much can leave dark marks on brown skin. Always use sunscreen.",
+      "slug": "aha-bha-and-pha"
+    },
+    {
+      "key": "tranexamic",
+      "name": "Tranexamic acid cream",
+      "goals": [
+        "Dark marks"
+      ],
+      "dose": "2% to 5%",
+      "helps": "Can fade melasma for some people, with sun protection.",
+      "care": "Melasma often returns after stopping. Never take the tablets without a doctor.",
+      "slug": "tranexamic-acid-for-melasma"
+    },
+    {
+      "key": "arbutin",
+      "name": "Alpha-arbutin",
+      "goals": [
+        "Dark marks"
+      ],
+      "dose": "Up to 2% on the face",
+      "helps": "Slows new pigment. Results take weeks.",
+      "care": "Take care if your skin is sensitive or you use acids or peels.",
+      "slug": "alpha-arbutin-kojic-acid-and-licorice"
+    },
+    {
+      "key": "kojic",
+      "name": "Kojic acid",
+      "goals": [
+        "Dark marks"
+      ],
+      "dose": "Up to 1%",
+      "helps": "Slows new pigment. Leave-on products make more sense than soaps.",
+      "care": "Do not pair it with peels. Throw out a cream that has darkened.",
+      "slug": "alpha-arbutin-kojic-acid-and-licorice"
+    },
+    {
+      "key": "bakuchiol",
+      "name": "Bakuchiol",
+      "goals": [
+        "Ageing",
+        "Dark marks"
+      ],
+      "dose": "0.5% to 1%",
+      "helps": "Similar to retinol in one 44-person trial, with less stinging.",
+      "care": "Raw babchi oil is not the same thing and can cause burns. Ask your doctor in pregnancy.",
+      "slug": "bakuchiol-or-retinol"
+    }
+  ],
+  "pairs": {
+    "niacinamide+vitaminc": {
+      "level": "ok",
+      "title": "Fine together",
+      "text": "A melasma trial put niacinamide and a vitamin C derivative in the same cream.",
+      "slug": "niacinamide-strength"
+    },
+    "acids+retinoid": {
+      "level": "care",
+      "title": "Do not start together",
+      "text": "Both can irritate. Do not add a retinoid in the same month as an acid.",
+      "slug": "aha-bha-and-pha"
+    },
+    "acids+vitaminc": {
+      "level": "care",
+      "title": "Do not start together",
+      "text": "Settle in with vitamin C first. Do not start an acid in the same month.",
+      "slug": "vitamin-c-forms"
+    },
+    "retinoid+vitaminc": {
+      "level": "care",
+      "title": "Do not start together",
+      "text": "Settle in with vitamin C first. Do not start a retinoid in the same month.",
+      "slug": "vitamin-c-forms"
+    },
+    "acids+kojic": {
+      "level": "stop",
+      "title": "Keep apart",
+      "text": "European safety experts flagged extra risk from kojic acid when the skin barrier has been weakened, as it can be by peels.",
+      "slug": "alpha-arbutin-kojic-acid-and-licorice"
+    },
+    "acids+arbutin": {
+      "level": "care",
+      "title": "Take care",
+      "text": "People who use acids or peels should be careful with alpha-arbutin. Stop if your skin stings or peels.",
+      "slug": "alpha-arbutin-kojic-acid-and-licorice"
+    },
+    "arbutin+kojic": {
+      "level": "care",
+      "title": "Tested together, at high strength",
+      "text": "A 30-person trial combined them for 12 weeks, but above the European limits of 2% and 1%. Doctors were watching. Do not copy those strengths at home.",
+      "slug": "alpha-arbutin-kojic-acid-and-licorice"
+    },
+    "bakuchiol+retinoid": {
+      "level": "care",
+      "title": "Treat it as a retinoid",
+      "text": "A product with both is not retinol-free, and pregnancy advice for retinoids applies.",
+      "slug": "bakuchiol-or-retinol"
+    },
+    "niacinamide+tranexamic": {
+      "level": "ok",
+      "title": "Often sold together",
+      "text": "Mixtures are common. You will not be able to tell which ingredient helped.",
+      "slug": "tranexamic-acid-for-melasma"
+    },
+    "tranexamic+vitaminc": {
+      "level": "ok",
+      "title": "Often sold together",
+      "text": "Mixtures are common. You will not be able to tell which ingredient helped.",
+      "slug": "tranexamic-acid-for-melasma"
+    }
+  },
+  "withAny": {
+    "niacinamide": {
+      "level": "ok",
+      "title": "Usually fine",
+      "text": "Niacinamide can be used with most other products. Add one product at a time, so you know what is to blame if your skin reacts.",
+      "slug": "niacinamide-strength"
+    }
+  },
+  "same": {
+    "level": "care",
+    "title": "Watch for doubles",
+    "text": "A cleanser, toner and serum may each contain the same ingredient. Add up what you already use.",
+    "slug": null
+  },
+  "none": {
+    "level": "none",
+    "title": "No direct answer in our library",
+    "text": "None of our briefs tests this pair. Start one product alone and wait until your skin is calm before adding the other. Ask a dermatologist if your skin reacts easily.",
+    "slug": null
+  }
+}

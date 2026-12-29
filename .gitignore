@@ -1,0 +1,5 @@
+_project/
+node_modules/
+.next/
+out/
+dist/

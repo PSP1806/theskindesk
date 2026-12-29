@@ -1,0 +1,20 @@
+{
+  "name": "theskindesk",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/finish.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "framer-motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  }
+}

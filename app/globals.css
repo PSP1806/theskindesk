@@ -1,0 +1,18 @@
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-alabaster: #FAF8F3;
+  --color-charcoal: #1F1F22;
+  --color-champagne: #E6CF9F;
+  --color-gold: #C6A664;
+  --color-bronze: #765618;
+  --color-sand: #F1E9D8;
+  --color-edge: #8E8061;
+}
+@theme inline {
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+}
